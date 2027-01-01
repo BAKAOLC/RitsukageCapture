@@ -1,0 +1,41 @@
+[package]
+name = "ritsukage-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+ritsukage-capture-core = { path = "../capture-core" }
+ritsukage-frame-core = { path = "../frame-core" }
+image = { version = "0.25", default-features = false }
+
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+xcap = "0.10.2"
+
+[target.'cfg(windows)'.dependencies]
+half = "2.7"
+roxmltree = "0.21"
+tempfile.workspace = true
+windows = { version = "0.62.2", features = [
+    "Foundation", "Graphics_Capture", "Graphics_DirectX_Direct3D11",
+    "Win32_UI_WindowsAndMessaging", "Win32_UI_HiDpi", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm",
+    "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Direct3D_Fxc", "Win32_Graphics_Dxgi_Common",
+    "Win32_Devices_Display",
+    "Win32_System_WinRT_Direct3D11", "Win32_System_WinRT_Graphics_Capture",
+    "Win32_System_Com_StructuredStorage", "Win32_System_Ole", "Win32_System_Variant",
+    "Win32_UI_Shell", "Win32_UI_Accessibility", "Win32_System_Threading",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "screencast"] }
+pollster = "1"
+gst = { package = "gstreamer", version = "0.25", features = ["v1_20"] }
+gst-app = { package = "gstreamer-app", version = "0.25", features = ["v1_20"] }
+gst-video = { package = "gstreamer-video", version = "0.25", features = ["v1_20"] }
+x11rb = { version = "0.13", features = ["xfixes", "composite", "randr"] }
+
+[build-dependencies]
+cc.workspace = true

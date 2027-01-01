@@ -1,0 +1,18 @@
+[package]
+name = "ritsukage-video-macos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+thiserror.workspace = true
+ritsukage-video-core = { path = "../video-core" }
+ritsukage-audio-core = { path = "../audio-core" }
+ritsukage-frame-core = { path = "../frame-core" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tempfile.workspace = true
+
+[build-dependencies]
+cc.workspace = true

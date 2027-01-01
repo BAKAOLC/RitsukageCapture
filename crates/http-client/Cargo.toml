@@ -1,0 +1,15 @@
+[package]
+name = "ritsukage-http-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+ritsukage-settings-core = { path = "../settings-core" }
+
+[target.'cfg(windows)'.dependencies]
+ureq = { version = "2.12.1", default-features = false, features = ["native-tls", "socks-proxy"] }
+
+[target.'cfg(not(windows))'.dependencies]
+ureq = { version = "2.12.1", default-features = false, features = ["tls", "socks-proxy"] }

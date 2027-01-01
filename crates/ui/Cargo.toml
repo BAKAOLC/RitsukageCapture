@@ -1,0 +1,59 @@
+[package]
+name = "ritsukage-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+fontdb = "0.23"
+image-webp = "0.2.5"
+ritsukage-locale.workspace = true
+eframe.workspace = true
+egui.workspace = true
+ritsukage-capture-core = { path = "../capture-core" }
+ritsukage-frame-core = { path = "../frame-core" }
+ritsukage-settings-core = { path = "../settings-core" }
+
+ritsukage-recording = { path = "../recording" }
+ritsukage-video-core = { path = "../video-core" }
+ritsukage-desktop = { path = "../desktop" }
+ritsukage-scripting-core = { path = "../scripting-core" }
+ritsukage-image-codecs = { path = "../image-codecs" }
+ritsukage-translation-core = { path = "../translation-core" }
+ritsukage-image-editor = { path = "../image-editor" }
+ritsukage-animation-editor = { path = "../animation-editor" }
+serde_json.workspace = true
+ritsukage-tray-core = { path = "../tray-core" }
+ritsukage-ffmpeg-core = { path = "../ffmpeg-core" }
+ritsukage-update-core = { path = "../update-core" }
+image.workspace = true
+arboard = "3.7"
+rfd = "0.15.4"
+ritsukage-recognition-core = { path = "../recognition-core" }
+ritsukage-review = {path="../review"}
+ritsukage-camera = {path = "../camera"}
+ritsukage-document-output = { path = "../document-output" }
+ritsukage-ipc-core = {path = "../ipc-core"}
+ritsukage-audio-core = {path = "../audio-core"}
+ritsukage-annotation-core = {path = "../annotation-core"}
+serde.workspace = true
+tiny-skia = { version = "0.11.4", default-features = false, features = ["std", "simd"] }
+png.workspace = true
+flate2.workspace = true
+tempfile.workspace = true
+memmap2 = "0.9"
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+half = "2.7"
+[target.'cfg(windows)'.dependencies]
+ritsukage-input-core = { path = "../input-core" }
+raw-window-handle = "0.6"
+windows-core = "0.62.2"
+windows = { version = "0.62.2", features = ["Win32_UI_Accessibility", "Win32_System_Ole", "Win32_System_Com_StructuredStorage", "Win32_System_Memory", "Win32_UI_Shell", "Win32_System_SystemServices", "Win32_Graphics_Gdi"] }
+windows-sys = {version="0.61", features=["Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_UI_HiDpi", "Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_System_Threading", "Win32_UI_Shell", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_LibraryLoader"]}
+
+[target.'cfg(target_os = "linux")'.dependencies]
+wl-clipboard-rs = "0.9.5"
+x11rb = { version = "0.13", features = ["xfixes", "xtest", "xinput"] }
+zbus = { version = "6", default-features = false, features = ["default-rt"] }
+pollster = "1"

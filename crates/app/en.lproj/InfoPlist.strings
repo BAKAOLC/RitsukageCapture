@@ -1,0 +1,5 @@
+"NSAppleEventsUsageDescription" = "Read files selected in Finder when you pin them.";
+"NSCameraUsageDescription" = "Overlay your camera on the recording when you enable picture in picture.";
+"NSMicrophoneUsageDescription" = "Include microphone audio when you select a microphone.";
+"NSAudioCaptureUsageDescription" = "Include sounds playing on the Mac when you enable system audio.";
+"NSScreenCaptureUsageDescription" = "Capture or record the screens and windows you select.";

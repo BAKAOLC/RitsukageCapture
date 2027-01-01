@@ -1,0 +1,30 @@
+[package]
+name = "ritsukage-capture"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "RitsukageCapture"
+
+[[bin]]
+name = "RitsukageCapture"
+path = "src/main.rs"
+
+[dependencies]
+ritsukage-locale.workspace = true
+ritsukage-ui = { path = "../ui" }
+ritsukage-settings-core = { path = "../settings-core" }
+eframe.workspace = true
+egui.workspace = true
+
+serde_json.workspace = true
+ritsukage-recording = { path = "../recording" }
+ritsukage-desktop = { path = "../desktop" }
+ritsukage-update-core = { path = "../update-core" }
+image = { workspace = true, features = ["ico"] }
+[target.'cfg(windows)'.dependencies]
+windows-sys = {version="0.61",features=["Win32_System_Console","Win32_Foundation"]}
+[build-dependencies]
+embed-resource = "3"
+toml.workspace = true
+[dependencies.ritsukage-ipc-core]
+path = "../ipc-core"

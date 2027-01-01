@@ -1,0 +1,33 @@
+[package]
+name = "ritsukage-scripting-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1"
+ritsukage-locale.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ritsukage-recording = { path = "../recording" }
+ritsukage-video-core = { path = "../video-core" }
+half = "2.7"
+ritsukage-review = { path = "../review" }
+ritsukage-ffmpeg-core = { path = "../ffmpeg-core" }
+ritsukage-document-output = { path = "../document-output" }
+ritsukage-recognition-core = { path = "../recognition-core" }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+arboard = { version = "3.7", default-features = false }
+ritsukage-animation-editor = { path = "../animation-editor" }
+ritsukage-image-codecs = { path = "../image-codecs" }
+image.workspace = true
+tempfile.workspace = true
+ritsukage-ipc-core = { path = "../ipc-core" }
+ritsukage-settings-core = { path = "../settings-core" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Pipes", "Win32_System_Threading"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

@@ -1,0 +1,75 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/locale",
+    "crates/desktop",
+    "crates/recording",
+    "crates/frame-core",
+    "crates/timeline-core",
+    "crates/capture-core",
+    "crates/image-codecs",
+    "crates/settings-core",
+    "crates/ui",
+    "crates/app",
+    "crates/review",
+    "crates/camera",
+    "crates/video-core",
+    "crates/audio-core",
+    "crates/input-core",
+    "crates/annotation-core",
+    "crates/image-editor",
+    "crates/animation-editor",
+    "crates/scripting-core",
+    "crates/video-windows",
+    "crates/video-macos",
+    "crates/video-linux",
+    "crates/recognition-core",
+    "crates/http-client",
+    "crates/translation-core",
+    "crates/document-output",
+    "crates/tray-core",
+    "crates/ipc-core",
+    "crates/update-core",
+    "crates/ffmpeg-core",
+]
+
+[workspace.metadata.release]
+version = "1.1.4.0-rc3"
+
+[workspace.package]
+version = "1.1.4-rc3"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
+ritsukage-locale = { path = "crates/locale" }
+ritsukage-http-client = { path = "crates/http-client" }
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+image = { version = "0.25", default-features = false, features = ["png", "gif", "jpeg", "bmp", "webp", "avif"] }
+gif = "0.14"
+png = "0.18"
+
+flate2 = "1.1"
+eframe = { version = "0.38.1", default-features = false, features = ["glow","default_fonts","system_fonts","clipboard","x11","wayland"] }
+egui = "0.38.1"
+directories = "6.0"
+rqrr = "0.8"
+tempfile = "3"
+cc = "1.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false

@@ -1,0 +1,32 @@
+[package]
+name = "ritsukage-review"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+anyhow = "1"
+half = "2.7"
+tempfile.workspace = true
+image.workspace = true
+png.workspace = true
+ritsukage-frame-core = { path = "../frame-core" }
+ritsukage-video-core = { path = "../video-core" }
+ritsukage-image-codecs = { path = "../image-codecs" }
+
+[target.'cfg(windows)'.dependencies]
+ritsukage-video-windows = { path = "../video-windows" }
+windows = { version = "0.62.2", features = ["Win32_Media_MediaFoundation", "Win32_Media_Audio", "Win32_System_Com_StructuredStorage", "Win32_System_Variant"] }
+
+[target.'cfg(target_os="macos")'.dependencies]
+ritsukage-video-macos = { path = "../video-macos" }
+
+[target.'cfg(target_os="linux")'.dependencies]
+ritsukage-video-linux = { path = "../video-linux" }
+gst = { package="gstreamer", version="0.25", features=["v1_20"] }
+gst-app = { package="gstreamer-app", version="0.25", features=["v1_20"] }
+gst-video = { package="gstreamer-video", version="0.25", features=["v1_20"] }
+
+[build-dependencies]
+cc.workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "ritsukage-video-linux"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+thiserror.workspace = true
+ritsukage-video-core = { path = "../video-core" }
+ritsukage-audio-core = { path = "../audio-core" }
+ritsukage-frame-core = { path = "../frame-core" }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gst = { package = "gstreamer", version = "0.25", features = ["v1_20"] }
+gst-app = { package = "gstreamer-app", version = "0.25", features = ["v1_20"] }
+tempfile.workspace = true

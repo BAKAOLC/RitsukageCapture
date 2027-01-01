@@ -1,0 +1,36 @@
+[package]
+name = "ritsukage-recording"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+thiserror.workspace = true
+ritsukage-camera = { path = "../camera" }
+ritsukage-desktop = { path = "../desktop" }
+ritsukage-audio-core = { path = "../audio-core" }
+ritsukage-frame-core = { path = "../frame-core" }
+ritsukage-video-core = { path = "../video-core" }
+ritsukage-input-core = { path = "../input-core" }
+ritsukage-ffmpeg-core = { path = "../ffmpeg-core" }
+ritsukage-review = { path = "../review" }
+ritsukage-image-codecs = { path = "../image-codecs" }
+anyhow = "1"
+serde.workspace = true
+tempfile = "3"
+image.workspace = true
+
+[target.'cfg(not(target_os="linux"))'.dependencies]
+half = "2.7"
+image-webp = "0.2.5"
+opus = "0.4"
+png.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+ritsukage-video-windows = { path = "../video-windows" }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_Threading"] }
+[target.'cfg(target_os="linux")'.dependencies]
+ritsukage-video-linux = { path = "../video-linux" }
+[target.'cfg(target_os="macos")'.dependencies]
+ritsukage-video-macos = { path = "../video-macos" }

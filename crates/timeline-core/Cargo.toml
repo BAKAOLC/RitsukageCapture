@@ -1,0 +1,10 @@
+[package]
+name = "ritsukage-timeline-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+serde.workspace = true
+thiserror.workspace = true

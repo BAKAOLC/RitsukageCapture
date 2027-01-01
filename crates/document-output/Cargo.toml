@@ -1,0 +1,28 @@
+[package]
+name = "ritsukage-document-output"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+image.workspace = true
+moxcms = "0.8"
+flate2.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Storage_Xps",
+    "Win32_UI_Controls_Dialogs", "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "print"] }
+pollster = "1"
+
+[build-dependencies]
+cc.workspace = true

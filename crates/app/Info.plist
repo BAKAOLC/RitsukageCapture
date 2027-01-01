@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>cn.ritsukage.RitsukageCapture</string>
+    <key>CFBundleName</key><string>RitsukageCapture</string>
+    <key>CFBundleExecutable</key><string>RitsukageCapture</string>
+    <key>CFBundleIconFile</key><string>Icon.icns</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>@SHORT_VERSION@</string>
+    <key>CFBundleVersion</key><string>@NUMERIC_VERSION@</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSAppleEventsUsageDescription</key><string>在你选择贴图操作时读取访达中选中的文件。</string>
+    <key>NSCameraUsageDescription</key><string>在你启用摄像头时，将画中画叠加到录制视频中。</string>
+    <key>NSCameraUseContinuityCameraDeviceType</key><true/>
+    <key>NSMicrophoneUsageDescription</key><string>在你选择麦克风时，将声音录入视频。</string>
+    <key>NSAudioCaptureUsageDescription</key><string>在你选择系统声音时，将播放中的声音录入视频。</string>
+    <key>NSScreenCaptureUsageDescription</key><string>截取或录制你选择的屏幕和窗口。</string>
+</dict>
+</plist>

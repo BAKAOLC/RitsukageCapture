@@ -1,0 +1,12 @@
+[package]
+name = "ritsukage-video-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+ritsukage-frame-core = { path = "../frame-core" }
+ritsukage-timeline-core = { path = "../timeline-core" }

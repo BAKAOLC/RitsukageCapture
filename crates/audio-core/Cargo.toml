@@ -1,0 +1,10 @@
+[package]
+name = "ritsukage-audio-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ritsukage-locale.workspace = true
+thiserror.workspace = true
+serde.workspace = true
